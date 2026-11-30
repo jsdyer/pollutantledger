@@ -1,5 +1,6 @@
 """Collect into a staging directory and publish only a complete, validated snapshot."""
 import csv
+import filecmp
 import io
 import json
 import os
@@ -65,9 +66,19 @@ def publish(collect):
             filename = f'group-{number}.json'
             dump(stage / filename, rows)
             index.append({'label': label, 'file': filename, 'count': len(rows)})
-        dump(stage / 'index.json', {'groups': index, 'period': period, 'count': sum(g['count'] for g in index),
-                                    'checked_at': datetime.now(timezone.utc).isoformat(timespec='seconds')})
         target = ROOT / 'web/data'
+        checked = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        summary = {'groups': index, 'period': period, 'count': sum(g['count'] for g in index)}
+        old_index = target / 'index.json'
+        if old_index.is_file():
+            previous_summary = json.loads(old_index.read_text())
+            previous_check = previous_summary.pop('checked_at', '')
+            if previous_check[:10] == checked[:10] and previous_summary == summary:
+                files = {path.relative_to(stage) for path in stage.rglob('*.json')}
+                old_files = {path.relative_to(target) for path in target.rglob('*.json') if path != old_index}
+                if files == old_files and all(filecmp.cmp(stage / f, target / f, shallow=False) for f in files):
+                    return
+        dump(stage / 'index.json', {**summary, 'checked_at': checked})
         previous = temp / 'previous'
         if target.exists():
             target.rename(previous)
