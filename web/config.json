@@ -1,0 +1,98 @@
+{
+  "id": "pollutantledger",
+  "name": "Pollutant Ledger",
+  "searchTitle": "Canadian industrial pollutant releases by facility",
+  "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
+  "creator": "Environment and Climate Change Canada",
+  "sources": [
+    [
+      "NPRI releases and facility locations",
+      "https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb"
+    ],
+    [
+      "Interpreting NPRI data",
+      "https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/using-interpreting-data.html"
+    ]
+  ],
+  "note": "Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.",
+  "columns": [
+    "Facility",
+    "Province or territory",
+    "Community",
+    "Company",
+    "NPRI ID",
+    "Industry",
+    "First release year",
+    "Last release year",
+    "Substances reported",
+    "Searchable substances",
+    "Latitude",
+    "Longitude"
+  ],
+  "groupLabel": "Provinces and territories",
+  "facetIndex": 2,
+  "show": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+  ],
+  "defaultGroup": "BC",
+  "allowAll": false,
+  "pages": [
+    {
+      "slug": "sarnia-industrial-pollutant-releases",
+      "title": "Industrial pollutant releases in Sarnia, Ontario",
+      "group": "ON",
+      "q": "",
+      "facet": "Sarnia"
+    },
+    {
+      "slug": "dartmouth-industrial-pollutant-releases",
+      "title": "Industrial pollutant releases in Dartmouth, Nova Scotia",
+      "group": "NS",
+      "q": "",
+      "facet": "Dartmouth"
+    },
+    {
+      "slug": "prince-george-industrial-pollutant-releases",
+      "title": "Industrial pollutant releases in Prince George, BC",
+      "group": "BC",
+      "q": "",
+      "facet": "Prince George"
+    }
+  ],
+  "related": [
+    [
+      "Contaminated Places",
+      "https://coolcode.ca/contaminatedplaces/"
+    ],
+    [
+      "Occurrence Atlas",
+      "https://coolcode.ca/occurrenceatlas/"
+    ]
+  ],
+  "detailFile": 4,
+  "detailLabel": "Releases by substance, medium and year",
+  "detailColumns": [
+    "Year",
+    "Substance",
+    "Release medium",
+    "Quantity",
+    "Reported unit"
+  ],
+  "inputs": {
+    "locations": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_GeolocationsGeolocalisation_1993-present.csv",
+    "releases": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_ReleasesRejets_1993-present.csv"
+  },
+  "sourceLine": "National Pollutant Release Inventory reported releases and latest facility locations.",
+  "directoryTitle": "Industrial releases in Canadian communities",
+  "example": "formaldehyde",
+  "cron": "27 8 8 * *",
+  "license": "https://open.canada.ca/en/open-government-licence-canada"
+}

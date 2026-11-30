@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "pollutantledger",
+  "title": "Pollutant Ledger",
+  "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
+  "category": "places",
+  "icon": "map",
+  "tags": [
+    "Canada",
+    "pollution",
+    "releases",
+    "industry",
+    "NPRI",
+    "emissions",
+    "environment"
+  ],
+  "url": "/pollutantledger/",
+  "source": "https://github.com/jsdyer/pollutantledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "National Pollutant Release Inventory reported releases and latest facility locations."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Industrial releases in Canadian communities"
   }
 }
