@@ -24,5 +24,9 @@
   "result_directory": {
     "path": "results/",
     "title": "Industrial releases in Canadian communities"
+  },
+  "dataset": {
+    "title": "Canadian facility-reported pollutant releases",
+    "section": "sources"
   }
 }

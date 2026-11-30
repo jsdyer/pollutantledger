@@ -66,7 +66,11 @@ def build(root=ROOT):
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
         else:
-            shell=add_search_metadata(shell,tool,category='ReferenceApplication')
+            dataset={'@type':'Dataset','@id':base+'#dataset','name':tool['dataset']['title'],
+                     'description':c['description']+' '+snap['period'],'url':base+'#sources',
+                     'creator':{'@type':'Organization','name':c['creator']},'license':c['license'],
+                     'isBasedOn':[url for _,url in c['sources']]}
+            shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
         (target/'index.html').write_text(shell)
     def links():
         return '<ul class="pages">'+''.join('<li>'+link(base+'results/'+p['slug']+'/',p['title'])+'</li>' for p in c['pages'])+'</ul>'

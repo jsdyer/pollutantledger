@@ -30,3 +30,11 @@ class PublicationTests(unittest.TestCase):
             rows=json.loads((data/group['file']).read_text())
             self.assertTrue(rows)
             self.assertTrue(all(row[1]==group['label'] for row in rows))
+
+    def test_dataset_provenance(self):
+        from re import search
+        page=(ROOT/'dist/index.html').read_text()
+        data=json.loads(search(r'<script type="application/ld\+json">(.*?)</script>',page).group(1))
+        ds=next(x for x in data['@graph'] if x['@type']=='Dataset')
+        self.assertEqual(ds['creator']['@type'],'Organization')
+        self.assertTrue(ds['license'].startswith('https://') and ds['isBasedOn'])
