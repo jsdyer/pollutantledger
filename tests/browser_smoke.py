@@ -1,5 +1,6 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import threading
@@ -28,13 +29,19 @@ try:
         (ROOT/'browser-checks').mkdir(exist_ok=True)
         page.screenshot(path=str(ROOT/'browser-checks/mobile.png'))
         page.goto('http://127.0.0.1:'+str(server.server_port)+'/facility-reports/?id=G10001')
-        expect(page.locator('#matches details table')).to_contain_text('53337.564')
+        fid='G10001'
+        folder=ROOT/'dist/data/facility-reports'
+        latest=json.loads((folder/f'{sum(map(ord,fid))%127}.json').read_text())[fid][0]
+        expect(page.locator('#matches details table')).to_contain_text(str(latest[2]))
         page.get_by_label('Indicator').select_option(label='CH4 (tonnes)')
-        expect(page.locator('#matches details table')).to_contain_text('526.953')
+        indicators=json.loads((folder/'index.json').read_text())['indicators']
+        methane=dict(latest[3]).get(indicators.index('CH4 (tonnes)'), 'Unreported')
+        expect(page.locator('#matches details table')).to_contain_text(str(methane))
         page.goto('http://127.0.0.1:'+str(server.server_port)+'/facility-reports/?npri=983')
         expect(page.locator('#matches')).to_contain_text('G10001')
-        for listing in page.locator('#matches li > p').all_text_contents():
-            assert 'NPRI · 983 ·' in listing or 'GHGRP · G10001 ·' in listing, listing
+        expected={r[0] for r in json.loads((folder/'index.json').read_bytes())['facilities'] if r[0]=='983' or '983' in r[8]}
+        displayed={line.split(' · ')[1] for line in page.locator('#matches li > p').all_text_contents()}
+        assert displayed==expected,(displayed,expected)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors,errors
         browser.close()
