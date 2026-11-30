@@ -1,7 +1,7 @@
 {
   "id": "pollutantledger",
   "title": "Pollutant Ledger",
-  "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
+  "description": "Search facility-reported NPRI releases, disposal and recycling routes, and Canadian greenhouse gas reports by facility and year.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -19,11 +19,11 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "National Pollutant Release Inventory reported releases and latest facility locations."
+    "detail": "NPRI releases, disposal and transfer categories and latest facility locations. Separate GHGRP annual records retain the source-reported greenhouse gas measures and NPRI IDs."
   },
   "result_directory": {
     "path": "results/",
-    "title": "Industrial releases in Canadian communities"
+    "title": "Canadian facility pollutant and greenhouse gas results"
   },
   "dataset": {
     "title": "Canadian facility-reported pollutant releases",

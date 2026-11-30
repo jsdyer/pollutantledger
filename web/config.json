@@ -6,12 +6,16 @@
   "creator": "Environment and Climate Change Canada",
   "sources": [
     [
-      "NPRI releases and facility locations",
+      "NPRI releases, disposals, transfers and facility locations",
       "https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb"
     ],
     [
       "Interpreting NPRI data",
       "https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/using-interpreting-data.html"
+    ],
+    [
+      "Greenhouse Gas Reporting Program, facility data",
+      "https://www.canada.ca/en/environment-climate-change/services/climate-change/greenhouse-gas-emissions/facility-reporting/data.html"
     ]
   ],
   "note": "Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.",
@@ -92,10 +96,13 @@
   ],
   "inputs": {
     "locations": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_GeolocationsGeolocalisation_1993-present.csv",
-    "releases": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_ReleasesRejets_1993-present.csv"
+    "releases": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_ReleasesRejets_1993-present.csv",
+    "disposals": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_DisposalsEliminations_1993-present.csv",
+    "transfers": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Fbulk-data-files-for-all-years-releases-disposals-transfers-and-facility-locations%2FNPRI-INRP_DisposalsEliminations_TransfersTransferts_1993-present.csv",
+    "ghgrp": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fmonitor%2Fgreenhouse-gas-reporting-program-ghgrp-facility-greenhouse-gas-ghg-data%2FPDGES-GHGRP-GHGEmissionsGES-2004-Present.csv"
   },
   "sourceLine": "National Pollutant Release Inventory reported releases and latest facility locations.",
-  "directoryTitle": "Industrial releases in Canadian communities",
+  "directoryTitle": "Canadian facility pollutant and greenhouse gas results",
   "example": "formaldehyde",
   "cron": "27 8 8 * *",
   "license": "https://open.canada.ca/en/open-government-licence-canada"

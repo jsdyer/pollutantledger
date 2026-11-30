@@ -8,6 +8,7 @@ import shutil
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 from search_metadata import add_search_metadata
+from facility_reports import render_pages
 
 ROOT=Path(__file__).resolve().parents[1]
 def esc(value):return escape(str(value),quote=True)
@@ -90,14 +91,15 @@ def build(root=ROOT):
         table+='</tbody></table></div>'
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p><p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))
+    more_results=render_pages(web/'data',render,base,esc,link)
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
-    render('results/',c['directoryTitle'],c['description'],directory)
+    render('results/',c['directoryTitle'],c['description'],directory+more_results)
     body=(web/'search.html').read_text()
-    for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links(),'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
+    for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links()+more_results,'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
     render('',c['searchTitle'],c['description'],body)
-    for name in ['page.html','search.html']:(dist/name).unlink()
+    for name in ['page.html','search.html','report-search.html']:(dist/name).unlink()
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)

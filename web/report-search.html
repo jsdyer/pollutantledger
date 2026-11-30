@@ -1,0 +1,8 @@
+<form id="facility-search" role="search">
+<label>Reporting program<select id="program"><option value="all">Both programs</option><option value="npri">NPRI disposals and transfers</option><option value="ghgrp">Greenhouse gas reports</option></select></label>
+<label>Province or territory<select id="province"><option value="">All provinces and territories</option></select></label>
+<label>Facility, community, substance or ID<input type="search" id="term" placeholder="e.g. Hamilton, lead, G10001 or 983"></label><button>Search facilities</button></form>
+<p id="report-status" role="status">Opening the facility index…</p><ul id="matches" class="results"></ul><button type="button" id="more-facilities" hidden>Show more facilities</button>
+<h2>How to read these records</h2><p>NPRI separates on-site disposal, off-site disposal, transfers for treatment and transfers for recycling. The reported management route describes what the operator did with each substance. Retain its original unit when comparing years.</p>
+<p>GHGRP lists emissions by facility and year. Its total is reported in tonnes of carbon dioxide equivalent (CO₂e) and excludes CO₂ from biomass combustion. Gas mass and CO₂e are separate indicators. Annual reporting thresholds fell from 100,000 tonnes CO₂e to 50,000 in 2009 and to 10,000 in 2017. Facilities can report voluntarily. Coverage changes across years, and a missing year is unknown.</p>
+<p>Links between programs use a positive NPRI ID recorded in the GHGRP report for that year. Reporting quantities describe the facility. They do not establish exposure at a nearby address.</p><script type="module" src="../facility-reports.mjs"></script>

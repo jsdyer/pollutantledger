@@ -4,6 +4,7 @@ Search NPRI facilities by community, company or substance, then inspect reported
 
 <!-- coolcode:guide -->
 Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.
+Choose the facility-reports search for disposal, recycling and treatment routes or a separately reported greenhouse gas history. Open a facility and select a substance, management route or greenhouse gas indicator.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -30,3 +31,11 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `27 8 8 * *` UTC. A failed fetch or validation stops publication. No API key is required.
+
+## Disposal routes and greenhouse gas records
+
+The [NPRI bulk files](https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb) distinguish on-site/off-site disposal from treatment and recycling. Amounts are combined only for identical facility, year, substance, management group, route and source unit. The facility search includes facilities with a quantified disposal or transfer even if they have no release records. Its city is the latest available NPRI facility location. Blank source quantities are excluded; reported zeros are retained.
+
+[Greenhouse Gas Reporting Program](https://www.canada.ca/en/environment-climate-change/services/climate-change/greenhouse-gas-emissions/facility-reporting/data.html) annual records form a separate series. Each facility-year keeps ECCC’s reported total (tonnes CO₂-equivalent), individual gas masses and source-reported CO₂-equivalent values. Blank values remain unreported. A positive NPRI ID in an annual greenhouse gas filing is the only link across programs and applies to that year. Report totals exclude CO₂ from biomass combustion. Historical coverage varies with reporting requirements.
+
+Run `python3 scripts/refresh.py` to collect all five ECCC files in one staged snapshot, then `python3 scripts/build.py` to generate the application and child sitemap. The scheduled monthly Pages workflow runs both commands. For a local import set `COOLCODE_SOURCE_CACHE` to a directory containing `geos.csv`, `releases.csv`, `disposals.csv`, `transfers.csv` and `ghgrp.csv` downloaded from the URLs in `web/config.json`. No API key is needed.

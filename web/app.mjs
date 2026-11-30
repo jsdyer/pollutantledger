@@ -33,6 +33,9 @@ function draw(cfg) {
       if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], row[i]);
     }
     item.append(title, details);
+    const reports=el('a','Search this NPRI ID in disposal, transfer and greenhouse gas filings');
+    reports.href='./facility-reports/?npri='+encodeURIComponent(row[4]);
+    item.append(reports);
     for (const [i,label] of cfg.links || []) {
       const url = sourceLink(row[i]);
       if (url) { const a=el('a', label); a.href=url; item.append(a, document.createTextNode(' ')); }

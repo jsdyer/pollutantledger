@@ -3,6 +3,7 @@ from collections import defaultdict
 import csv
 from decimal import Decimal
 from store_data import histories,publish
+from facility_reports import collect as collect_facility_reports
 
 def collect(source,config,stage):
     locations={}
@@ -31,6 +32,7 @@ def collect(source,config,stage):
         history[identifier]=[[year,substance,medium,format(quantity.normalize(),'f'),units] for (year,substance,medium,units),quantity in sorted(measurements.items(), key=lambda m:(-int(m[0][0]),*m[0][1:]))]
         pollutants=sorted({substance for _,substance,_,_ in measurements})
         records.append([name or company or 'Facility '+identifier,province or 'Unspecified',city or 'Unspecified',company,identifier,industry,min(k[0] for k in measurements),last,len(pollutants),', '.join(pollutants),lat,lon])
+    collect_facility_reports(source,config["inputs"],stage,locations)
     histories(stage,history)
     return sorted(records,key=lambda r:(r[2],r[0])),f'Facility-reported releases, {min(years)}–{max(years)}'
 
