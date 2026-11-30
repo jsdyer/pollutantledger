@@ -37,6 +37,9 @@ try:
         indicators=json.loads((folder/'index.json').read_text())['indicators']
         methane=dict(latest[3]).get(indicators.index('CH4 (tonnes)'), 'Unreported')
         expect(page.locator('#matches details table')).to_contain_text(str(methane))
+        page.get_by_role('link',name='NPRI releases for 983',exact=True).click()
+        expect(page.locator('#rows li')).to_have_count(1)
+        expect(page.locator('#rows li')).to_contain_text('983')
         page.goto('http://127.0.0.1:'+str(server.server_port)+'/facility-reports/?npri=983')
         expect(page.locator('#matches')).to_contain_text('G10001')
         expected={r[0] for r in json.loads((folder/'index.json').read_bytes())['facilities'] if r[0]=='983' or '983' in r[8]}

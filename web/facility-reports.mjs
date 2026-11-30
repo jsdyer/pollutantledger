@@ -37,7 +37,7 @@ function dropdown(caption,values,first) {
   return [label,select];
 }
 const buckets=new Map();
-let index,rows,exact,npri,shown=20;
+let index,releaseGroups,rows,exact,npri,shown=20;
 function details(f,open) {
   const gh=f[0].startsWith('G');
   const li=document.createElement('li'), detail=document.createElement('details'), box=document.createElement('div');
@@ -61,7 +61,14 @@ function details(f,open) {
         select.onchange=draw;
         box.replaceChildren(control,view);
         draw();
-        for (const id of f[8]) if (index.facilities.some(p=>p[0]===id)) box.append(link('NPRI disposal and transfer history for '+id,{id}),document.createTextNode(' '));
+        for (const id of f[8]) {
+          if (releaseGroups[id]) {
+            const release=text('a','NPRI releases for '+id);
+            release.href='../?'+new URLSearchParams({group:releaseGroups[id],npri:id});
+            box.append(release,document.createTextNode(' '));
+          }
+          if (index.facilities.some(p=>p[0]===id)) box.append(link('NPRI disposal and transfer history for '+id,{id}),document.createTextNode(' '));
+        }
       } else {
         const sortLabels=ids=>[...new Set(ids)].sort((a,b)=>index.labels[a].localeCompare(index.labels[b])).map(i=>[String(i),index.labels[i]]);
         const [sLabel,sub]=dropdown('Substance',sortLabels(records.map(r=>r[1])),'All substances');
@@ -99,7 +106,7 @@ function draw() {
   $('more-facilities').hidden=shown>=found.length;
 }
 async function start(){
-  index=await load('index.json');
+  [index,releaseGroups]=await Promise.all([load('index.json'),load('release-links.json')]);
   for(const p of [...new Set(index.facilities.map(f=>f[4]).filter(Boolean))].sort()) $('province').add(new Option(p,p));
   for(const key of ['program','province']) {
     const requested=url.searchParams.get(key);

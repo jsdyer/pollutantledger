@@ -1,7 +1,7 @@
 {
   "id": "pollutantledger",
   "name": "Pollutant Ledger",
-  "searchTitle": "Canadian industrial pollutant releases by facility",
+  "searchTitle": "Canadian industrial pollutant releases, transfers and greenhouse gas reports",
   "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
   "creator": "Environment and Climate Change Canada",
   "sources": [

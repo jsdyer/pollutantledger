@@ -96,6 +96,10 @@ def build(root=ROOT):
         table+='</tbody></table></div>'
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p><p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))
+    reports_path='data/facility-reports'
+    gh_npri_ids={key for f in read(web/reports_path/'index.json')['facilities'] for key in f[8]}
+    release_groups={row[4]:row[1] for row in allrows if row[4] in gh_npri_ids}
+    (dist/reports_path/'release-links.json').write_text(json.dumps(release_groups,separators=(',',':')))
     more_results=render_pages(web/'data',render,base,esc,link)
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
     render('results/',c['directoryTitle'],c['description'],directory+more_results)

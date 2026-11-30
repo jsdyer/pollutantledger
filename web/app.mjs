@@ -69,7 +69,8 @@ async function main() {
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
   group.value=index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
-  query.value=params.get('q')||'';
+  let linkedNpri=params.get('npri')||'';
+  query.value=params.get('q')||linkedNpri;
   function filter(updateURL) {
     page=0;
     const extra = $('extra')?.value;
@@ -83,10 +84,11 @@ async function main() {
       const a=Math.sin(rad(row[10]-Number(lat))/2)**2 + Math.cos(rad(Number(lat)))*Math.cos(rad(row[10]))*Math.sin(rad(row[11]-Number(lon))/2)**2;
       return 12742*Math.asin(Math.sqrt(Math.min(1,a)))<=Number(near);
     }
-    found=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
+    if(query.value.trim()!==linkedNpri) linkedNpri='';
+    found=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!linkedNpri||r[4]===linkedNpri)&&(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
     if(updateURL) {
       const url=new URL(location.href);
-      for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra]]) {
+      for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra],['npri',linkedNpri]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
       history.replaceState(null,'',url);
