@@ -45,6 +45,14 @@ try:
         expected={r[0] for r in json.loads((folder/'index.json').read_bytes())['facilities'] if r[0]=='983' or '983' in r[8]}
         displayed={line.split(' · ')[1] for line in page.locator('#matches li > p').all_text_contents()}
         assert displayed==expected,(displayed,expected)
+        page.goto('http://127.0.0.1:'+str(server.server_port)+'/results/hamilton-disposals-and-transfers/')
+        # Production canonical links are absolute, so open the linked query on the preview origin.
+        from urllib.parse import urlsplit
+        query=urlsplit(page.get_by_role('link',name='Explore Hamilton disposal and transfer histories').get_attribute('href')).query
+        page.goto('http://127.0.0.1:'+str(server.server_port)+'/facility-reports/?'+query)
+        facilities=json.loads((folder/'index.json').read_bytes())['facilities']
+        matches=sum(r[3].casefold()=='hamilton' and r[4]=='ON' and not r[0].startswith('G') for r in facilities)
+        expect(page.locator('#report-status')).to_contain_text(str(matches)+' matching facilities.')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors,errors
         browser.close()

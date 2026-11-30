@@ -1,7 +1,8 @@
-<p>Try <a href="?id=G10001">Division Alma’s greenhouse gas history</a> or <a href="?q=Hamilton&amp;province=ON&amp;program=npri">Hamilton facilities with disposal and transfer records</a>.</p>
+<p>Try <a href="?id=G10001">Division Alma’s greenhouse gas history</a> or <a href="?city=Hamilton&amp;province=ON&amp;program=npri">Hamilton facilities with disposal and transfer records</a>.</p>
 <form id="facility-search" role="search">
 <label>Reporting program<select id="program"><option value="all">Both programs</option><option value="npri">NPRI disposals and transfers</option><option value="ghgrp">Greenhouse gas reports</option></select></label>
 <label>Province or territory<select id="province"><option value="">All provinces and territories</option></select></label>
+<label>Exact community<input type="search" id="city" list="communities" placeholder="All communities"><datalist id="communities"></datalist></label>
 <label>Facility, community, substance or ID<input type="search" id="term" placeholder="e.g. Hamilton, lead, G10001 or 983"></label><button>Search facilities</button></form>
 <p id="report-status" role="status">Opening the facility index…</p><ul id="matches" class="results"></ul><button type="button" id="more-facilities" hidden>Show more facilities</button>
 <h2>How to read these records</h2><p>NPRI separates on-site disposal, off-site disposal, transfers for treatment and transfers for recycling. The reported management route describes what the operator did with each substance. Retain its original unit when comparing years.</p>

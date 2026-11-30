@@ -98,8 +98,9 @@ function details(f,open) {
   return li;
 }
 function draw() {
+  const city=$('city').value.trim().toLowerCase();
   const program=$('program').value, province=$('province').value, term=$('term').value.trim().toLowerCase();
-  const found=rows.filter(({f,search})=>(!exact||f[0]===exact)&&(!npri||f[0]===npri||f[8].includes(npri))&&(!province||f[4]===province)
+  const found=rows.filter(({f,search})=>(!exact||f[0]===exact)&&(!npri||f[0]===npri||f[8].includes(npri))&&(!province||f[4]===province)&&(!city||f[3].toLowerCase()===city)
     &&(program==='all'||(program==='ghgrp')===f[0].startsWith('G'))&&(!term||term.split(/\s+/).every(word=>search.includes(word))));
   $('report-status').textContent=format(found.length)+' matching facilities. Showing '+format(Math.min(shown,found.length))+'.';
   $('matches').replaceChildren(...found.slice(0,shown).map(({f})=>details(f,!!exact)));
@@ -112,13 +113,21 @@ async function start(){
     const requested=url.searchParams.get(key);
     if([...$(key).options].some(o=>o.value===requested)) $(key).value=requested;
   }
+  const updateCities=()=>{
+    const province=$('province').value;
+    const names=index.facilities.filter(f=>!province||f[4]===province).map(f=>f[3]).filter(Boolean);
+    $('communities').replaceChildren(...[...new Set(names)].sort().map(name=>new Option(name)));
+  };
+  $('province').addEventListener('change',updateCities);
+  updateCities();
+  $('city').value=url.searchParams.get('city')||'';
   exact=url.searchParams.get('id');
   npri=url.searchParams.get('npri');
   $('term').value=url.searchParams.get('q')||exact||npri||'';
   rows=index.facilities.map(f=>({f,search:[...f.slice(0,5),...f[7].map(k=>index.labels[k]),...f[8]].join(' ').toLowerCase()}));
   $('facility-search').onsubmit=event=>{
     event.preventDefault();shown=20;exact=null;npri=null;
-    for(const [param,value] of [['q',$('term').value.trim()],['province',$('province').value],['program',$('program').value==='all'?'':$('program').value],['id',''],['npri','']]) {
+    for(const [param,value] of [['q',$('term').value.trim()],['province',$('province').value],['city',$('city').value.trim()],['program',$('program').value==='all'?'':$('program').value],['id',''],['npri','']]) {
       if(value) url.searchParams.set(param,value);else url.searchParams.delete(param);
     }
     history.replaceState(null,'',url);draw();
