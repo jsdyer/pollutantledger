@@ -3,9 +3,11 @@
 Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time. [Open Pollutant Ledger](https://coolcode.ca/pollutantledger/) · [Saved results](https://coolcode.ca/pollutantledger/results/)
 
 <!-- coolcode:guide -->
+Try sulphur dioxide in air or ammonia in water on the annual map. Select a numbered group to zoom or browse its facilities. Choose one release category to rank comparable amounts. Open a facility’s history for its source quantities. The map uses the latest available location even for older reports. A missing report cannot establish zero releases.
+<!-- /coolcode:guide -->
+
 Open the [annual map](https://coolcode.ca/pollutantledger/map/). Try sulphur dioxide in air or ammonia in water, zoom into a group and open one facility’s history. Numbered circles count nearby reporting IDs. Choose one release category to rank quantities in the same unit. The main search maps matching facilities across all years. Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.
 Choose the facility-reports search for disposal, recycling and treatment routes or a separately reported greenhouse gas history. Open a facility and select a substance, management route or greenhouse gas indicator.
-<!-- /coolcode:guide -->
 
 ## Data and interpretation
 
