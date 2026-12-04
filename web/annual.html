@@ -1,0 +1,31 @@
+<h1>Map Canadian pollutant releases</h1>
+<p class="intro">Where did facilities report a particular substance? Pick a year, then choose one release category to rank comparable amounts.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<div class="buttons" id="examples" aria-label="Map examples"></div>
+<form id="annual" role="search">
+<label>Reporting year<select id="year" required></select></label>
+<label>Province or territory<select id="province"></select></label>
+<label>Facility, town, company or ID<input type="search" id="place" placeholder="Try Dartmouth"></label>
+<label>Find a category<input id="narrow" type="search" placeholder="Try lead, water or PM2.5"></label>
+<label class="wide">Substance, release category and unit<select id="series"></select><small id="choices"></small></label>
+<button type="reset" class="secondary">Reset to Canada</button>
+</form>
+<a class="skip-map" href="#list-title">Skip to matching facilities</a>
+<section id="view" aria-labelledby="headline">
+<h2 id="headline">Facilities in {{YEAR}}</h2>
+<p id="summary" role="status">{{SUMMARY}}</p>
+{{MAP}}
+</section>
+<p class="edition">Filters appear in the shareable page address. Source checked {{CHECKED}} · <a id="share" href="./">Link to this selection</a> · <a href="../">Search across all years</a></p>
+<h2 id="list-title" tabindex="-1">Matching facilities</h2>
+<p id="basis"></p>
+<ol id="list" class="results"></ol>
+<nav aria-label="Facility pages"><button id="prev" disabled>Previous</button><span id="position"></span><button id="next" disabled>Next</button></nav>
+<h2>{{YEAR}} in this edition</h2>
+<p>{{SUMMARY}} Choose a province or territory to return to that year.</p><nav class="province-links">{{PROVINCES}}</nav>
+<noscript>The interactive map requires JavaScript. <a href="../results/">Read saved community reports</a>.</noscript>
+<h2>What counts as a facility?</h2>
+<p>Each location represents one National Pollutant Release Inventory (NPRI) ID with a quantity in the selected year. The map uses the latest available location and facility description, even for older reports. The province filter follows the release record. A community name can differ from the physical site. Some coordinates are offshore. A facility can move, change ownership or stop reporting.</p>
+<p>A reported zero stays in the results. A blank or missing entry tells us nothing about the amount released. Different substance labels and units stay separate. A site’s location and reported quantity cannot tell you how much pollution reached a neighbourhood or how safe its air or water was.</p>
+<p>To check a number, open the facility history or use the <a href="{{FILE}}">ECCC releases CSV</a>. Match the NPRI ID, year, substance, release group and unit, then add the nonblank component quantities. The separate all-media category covers totals below one tonne. <a href="../facility-reports/">Find disposal, transfer and greenhouse gas filings separately</a>.</p>
+<script type="module" src="../annual.mjs"></script>

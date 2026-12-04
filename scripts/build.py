@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 from search_metadata import add_search_metadata
 from facility_reports import render_pages
+from maps import write_maps
 
 ROOT=Path(__file__).resolve().parents[1]
 def esc(value):return escape(str(value),quote=True)
@@ -69,6 +70,10 @@ def build(root=ROOT):
             edition=f'NPRI {ranges}. GHGRP {periods["ghgrp"][0]}–{periods["ghgrp"][1]}'
         for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(edition)+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
+        if route in ('', 'map/'):
+            shell = shell.replace('{{MAP}}', (web/'map-panel.html').read_text())
+            shell = shell.replace('</head>', f'<link rel="stylesheet" href="{prefix}vendor/leaflet.css"><link rel="stylesheet" href="{prefix}map.css"><script src="{prefix}vendor/leaflet.js" defer></script></head>')
+        shell = shell.replace('<nav><a href=', f'<nav><a href="{prefix}map/">Map by year</a><a href=', 1)
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
         else:
@@ -107,8 +112,11 @@ def build(root=ROOT):
     for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links()+more_results,'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
+    render('map/', 'Map Canadian industrial pollutant releases by year and substance',
+           'Explore NPRI facilities on a map of Canada. Compare reported quantities by year, province, substance, release category and unit.',
+           write_maps(dist,allrows,c,snap))
     render('',c['searchTitle'],c['description'],body)
-    for name in ['page.html','search.html','report-search.html']:(dist/name).unlink()
+    for name in ['page.html','search.html','report-search.html','annual.html','map-panel.html']:(dist/name).unlink()
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)

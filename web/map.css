@@ -1,0 +1,26 @@
+.start a,#examples a,.province-links a{display:inline-block;background:#e4efe9;padding:.55rem .8rem;border-radius:.4rem;font-weight:650}
+.start a{background:#163e3a;color:white;padding:.8rem 1.1rem}
+#examples{margin:1rem 0}.wide{grid-column:span 2}
+#annual{grid-template-columns:repeat(3,minmax(0,1fr))}
+#map{height:clamp(23rem,57vh,36rem);background:#cce1e7;isolation:isolate;border-block:1px solid var(--line)}
+.map-panel{border:1px solid var(--line);border-radius:.6rem;background:white;overflow:hidden}
+.map-panel>p,.map-panel>section{margin:.65rem 1rem}
+.map-panel>.street{display:inline-flex;align-items:center;margin:0 .5rem .4rem 1rem}
+.street input{width:1.2rem;min-height:1.2rem}.map-panel>small{display:inline-block;padding:0 1rem .6rem}
+.map-key{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;padding:.65rem 1rem}
+.map-key button{margin-left:auto}.sample-dot,.sample-group,.group-pin{display:inline-flex;justify-content:center;align-items:center;background:#15534e;color:white;border:2px solid white;border-radius:50%;font:700 13px system-ui;box-shadow:0 1px 3px #1d3b4255;font-variant-numeric:tabular-nums}
+.sample-dot{background:#b04822;width:15px;height:15px}.sample-group{width:28px;height:28px}
+.region-name{color:#44564e;font:bold 13px system-ui;text-align:center;white-space:nowrap;text-shadow:1px 1px white,-1px -1px white}
+#map .leaflet-popup-content{color:#142f2b;font:16px/1.35 system-ui;word-break:normal;overflow-wrap:break-word}
+#map .leaflet-popup-content p{margin:.45rem 0}#map .leaflet-popup-content button{display:block;width:100%;margin:.45rem 0 0}
+#map .leaflet-popup-content a{color:#075f57;text-decoration:underline}
+#map .leaflet-control-attribution{font-size:11px}
+#near-list li{margin-bottom:1rem}
+#list p{margin:.3rem 0}.amount-track{height:.7rem;max-width:38rem;background:#e8ece7;margin:.4rem 0}
+.amount-fill{height:100%;background:#a64522}
+#annual[aria-busy=true]{opacity:.75}
+@media(max-width:720px){#annual{grid-template-columns:1fr}.wide{grid-column:auto}.map-key button{margin-left:0}#map{height:24rem}}
+#choices{font-weight:400}#annual button[type=reset]{justify-self:start}
+#scale-note:empty,#map-note:empty{display:none}
+
+.skip-map{display:inline-block;margin-top:.8rem}

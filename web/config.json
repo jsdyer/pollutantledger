@@ -2,7 +2,7 @@
   "id": "pollutantledger",
   "name": "Pollutant Ledger",
   "searchTitle": "Canadian industrial pollutant releases, transfers and greenhouse gas reports",
-  "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
+  "description": "Map Canadian facilities by reporting year, compare releases of one pollutant to air, water or land, and explore disposal, transfer and greenhouse gas histories.",
   "creator": "Environment and Climate Change Canada",
   "sources": [
     [
@@ -105,5 +105,33 @@
   "directoryTitle": "Canadian facility pollutant and greenhouse gas results",
   "example": "formaldehyde",
   "cron": "27 8 8 * *",
-  "license": "https://open.canada.ca/en/open-government-licence-canada"
+  "license": "https://open.canada.ca/en/open-government-licence-canada",
+  "mapExamples": [
+    {
+      "label": "All Canada"
+    },
+    {
+      "label": "BC facilities",
+      "province": "BC"
+    },
+    {
+      "label": "Nova Scotia facilities",
+      "province": "NS"
+    },
+    {
+      "label": "Sulphur dioxide in air",
+      "substance": "Sulphur dioxide",
+      "medium": "Releases to Air",
+      "unit": "tonnes"
+    },
+    {
+      "label": "Ammonia in water",
+      "substance": "Ammonia (total)",
+      "medium": "Releases to Water Bodies",
+      "unit": "tonnes"
+    }
+  ],
+  "withheld": {
+    "3698": "Location withheld. The source lists Burnaby for NPRI 3698 but gives Nova Scotia coordinates. Check the original filing."
+  }
 }

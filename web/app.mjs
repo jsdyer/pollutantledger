@@ -1,4 +1,7 @@
 import {selectRows, sourceLink} from './model.mjs';
+import {coordinates,community} from './map-model.mjs';
+import {createMap} from './map.mjs';
+let atlas;
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
@@ -33,6 +36,14 @@ function draw(cfg) {
       if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], row[i]);
     }
     item.append(title, details);
+    const warning=cfg.withheld[row[4]];
+    const site={id:row[4],name:row[0],province:row[1],city:community(row[2]),company:row[3],geo:coordinates(row[10],row[11])};
+    if (warning) item.append(el('p',warning));
+    else if (atlas && site.geo) {
+      const locate=el('button','Show on map');
+      locate.onclick=()=>atlas.locate(site);
+      item.append(locate,el('br'));
+    }
     const reports=el('a','Search this NPRI ID in disposal, transfer and greenhouse gas filings');
     reports.href='./facility-reports/?npri='+encodeURIComponent(row[4]);
     item.append(reports);
@@ -58,6 +69,7 @@ function draw(cfg) {
           table.append(thead,tbody);wrapper.append(table);more.append(wrapper);
         } catch {delete more.dataset.loaded;more.append(el('p','Could not load this history. Reopen to retry.'));}
       }); item.append(more);
+      if(params.get('npri')===row[4])more.open=true;
     }
     output.append(item);
   }
@@ -66,6 +78,7 @@ function draw(cfg) {
 }
 async function main() {
   const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
+  try { atlas=createMap(); } catch { $('mapped').textContent='Map unavailable. Browse the list below.'; }
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
   group.value=index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
@@ -76,11 +89,11 @@ async function main() {
     const extra = $('extra')?.value;
     const near = $('radius')?.value;
     const lat = $('latitude')?.value, lon = $('longitude')?.value;
-    if (near && (!lat || !lon)) {status.textContent='Enter latitude and longitude to search within this radius.'; output.replaceChildren(); found=[]; $('next').disabled=true; $('prev').disabled=true; return;}
+    if (near && (!lat || !lon)) {atlas?.set([]);$('mapped').textContent='Enter a location to show matches.';status.textContent='Enter latitude and longitude to search within this radius.'; output.replaceChildren(); found=[]; $('next').disabled=true; $('prev').disabled=true; return;}
     const rad = degree => degree * Math.PI / 180;
     function inRadius(row) {
       if (!near) return true;
-      if (!row[10] || !row[11]) return false;
+      if (cfg.withheld[row[4]] || !coordinates(row[10],row[11])) return false;
       const a=Math.sin(rad(row[10]-Number(lat))/2)**2 + Math.cos(rad(Number(lat)))*Math.cos(rad(row[10]))*Math.sin(rad(row[11]-Number(lon))/2)**2;
       return 12742*Math.asin(Math.sqrt(Math.min(1,a)))<=Number(near);
     }
@@ -93,10 +106,15 @@ async function main() {
       }
       history.replaceState(null,'',url);
     }
+    if(atlas){
+      const mapped=atlas.set(found.map(row=>({id:row[4],name:row[0],province:row[1],city:community(row[2]),company:row[3],geo:cfg.withheld[row[4]]?null:coordinates(row[10],row[11])})));
+      $('mapped').textContent=mapped.toLocaleString('en-CA')+' of '+found.length.toLocaleString('en-CA')+' matches mapped across all release years, including every results page. Missing or uncertain locations stay in the list.';
+    }
     draw(cfg);
   }
   async function load(selectedFacet='', updateURL=true, selectedExtra='') {
     const seq=++serial;
+    atlas?.set([]);if(atlas)$('mapped').textContent='';
     status.textContent='Loading records…'; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
     try {
       const list=index.groups.filter(g=>!group.value||g.label===group.value);
@@ -121,5 +139,6 @@ async function main() {
   $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
   await load(params.get('facet')||'',false,params.get('extra')||'');
+  if(location.hash==='#matching')$('matching').scrollIntoView();
 }
 main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});

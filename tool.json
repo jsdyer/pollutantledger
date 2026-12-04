@@ -1,7 +1,7 @@
 {
   "id": "pollutantledger",
   "title": "Pollutant Ledger",
-  "description": "Search facility-reported NPRI releases, disposal and recycling routes, and Canadian greenhouse gas reports by facility and year.",
+  "description": "Map Canadian facilities by reporting year, compare releases of one pollutant to air, water or land, and explore disposal, transfer and greenhouse gas histories.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -11,7 +11,10 @@
     "industry",
     "NPRI",
     "emissions",
-    "environment"
+    "environment",
+    "facility map",
+    "air pollution",
+    "water pollution"
   ],
   "url": "/pollutantledger/",
   "source": "https://github.com/jsdyer/pollutantledger",
@@ -28,5 +31,11 @@
   "dataset": {
     "title": "Canadian facility-reported pollutant releases",
     "section": "sources"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "map/",
+      "title": "Map Canadian pollutant releases by year, substance and facility"
+    }
+  ]
 }

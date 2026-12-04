@@ -3,7 +3,7 @@
 Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time. [Open Pollutant Ledger](https://coolcode.ca/pollutantledger/) · [Saved results](https://coolcode.ca/pollutantledger/results/)
 
 <!-- coolcode:guide -->
-Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.
+Open the [annual map](https://coolcode.ca/pollutantledger/map/). Try sulphur dioxide in air or ammonia in water, zoom into a group and open one facility’s history. Numbered circles count nearby reporting IDs. Choose one release category to rank quantities in the same unit. The main search maps matching facilities across all years. Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.
 Choose the facility-reports search for disposal, recycling and treatment routes or a separately reported greenhouse gas history. Open a facility and select a substance, management route or greenhouse gas indicator.
 <!-- /coolcode:guide -->
 
@@ -14,9 +14,17 @@ National Pollutant Release Inventory reported releases and latest facility locat
 - [NPRI releases and facility locations](https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb)
 - [Interpreting NPRI data](https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/using-interpreting-data.html)
 
+## How the maps work
+
+The offline build reads the existing detail files and writes a compact release index for each reporting year. Inclusion requires an actual reported quantity that year, including zero. A facility can skip years. Rankings use the exact source substance, medium and unit. The amount bars use the largest matching nonnegative quantity as the full width. A year, province, text search and selected release category travel in the shared URL. The map extent and optional street layer stay local.
+
+The latest NPRI location and latest available release description are reused across years. Province comes from the release record. Community comes from the geolocation file. The map plots the supplied coordinates, never a town centroid inferred from the community name. Labels next to groups can represent several sites across a border. Zooming changes the groups. The site list remains available for missing or uncertain positions. The separate greenhouse gas and waste transfer series retain their own search.
+
+The local map uses the public-domain Natural Earth 1:50m admin-1 boundaries with lakes from CoolCode’s Surplus Crown and the bundled Leaflet library (licence in `web/vendor/LICENSE`). At street scale the outlines can be misleading. Turning on the street layer requests visible tiles from OpenStreetMap, revealing the viewer’s IP address and map area to the tile provider. Street tiles are © OpenStreetMap contributors. No third-party map requests are made by default.
+
 ## Expand or customize
 
-Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
+Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Edit `mapExamples` to add a shortcut for the latest year. For an amount comparison copy the exact substance, medium and unit from a working map URL. Review `withheld` against updated location files. Each key is an NPRI ID with a known location conflict and a public explanation. Remove it once the source resolves the conflict. Rebuild and run the browser tests below after any edit. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
 
 ## Refresh and publish
 
