@@ -1,7 +1,7 @@
 {
   "id": "pollutantledger",
   "title": "Pollutant Ledger",
-  "description": "Map Canadian facilities by reporting year, compare releases of one pollutant to air, water or land, and explore disposal, transfer and greenhouse gas histories.",
+  "description": "Explore reports from familiar airports, breweries, factories and utilities. Map Canadian pollutant releases and inspect transfers, disposals and greenhouse gas histories.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -14,7 +14,22 @@
     "environment",
     "facility map",
     "air pollution",
-    "water pollution"
+    "water pollution",
+    "Toronto Pearson",
+    "Coca-Cola in Richmond",
+    "Tufts Cove",
+    "McCain Foods in Florenceville",
+    "Vancouver International Airport",
+    "Halifax Stanfield",
+    "Molson Coors in Chilliwack",
+    "Labatt in LaSalle",
+    "Toyota in Cambridge",
+    "Dofasco in Hamilton",
+    "Irving Oil Refinery",
+    "Annacis Island wastewater plant",
+    "Boundary Dam",
+    "McCain Foods in Carberry",
+    "Labatt in St. John’s"
   ],
   "url": "/pollutantledger/",
   "source": "https://github.com/jsdyer/pollutantledger",

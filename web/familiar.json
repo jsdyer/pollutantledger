@@ -1,0 +1,137 @@
+[
+  [
+    "pearson",
+    "4451",
+    "Toronto Pearson",
+    "An airport can report releases to land as well as air. Follow ethylene glycol, then open the history to see which other substances appear.",
+    "Ethylene glycol",
+    "Releases to Land",
+    "tonnes"
+  ],
+  [
+    "coca-cola",
+    "4585",
+    "Coca-Cola in Richmond",
+    "A bottling plant appears in the inventory. VOC means volatile organic compound. This line groups specified compounds and can overlap other totals in the full report.",
+    "Speciated VOCs (62 substances)",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "tufts-cove",
+    "3998",
+    "Tufts Cove",
+    "How much sulphur dioxide did this Dartmouth generating station report? Compare the same line at the Irving refinery or Boundary Dam using the map.",
+    "Sulphur dioxide",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "mccain",
+    "3350",
+    "McCain Foods in Florenceville",
+    "A food plant can report releases to water. Open the full file for other substances and separate air reports.",
+    "Ammonia (total)",
+    "Releases to Water Bodies",
+    "tonnes"
+  ],
+  [
+    "yvr",
+    "20029",
+    "Vancouver International Airport",
+    "How much fine particulate matter did the Richmond facility report? Follow the same measure at Halifax Stanfield. These are site reports and cannot be treated as a total for every flight.",
+    "PM2.5 - Particulate Matter <= 2.5 Micrometers",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "halifax-airport",
+    "8090",
+    "Halifax Stanfield",
+    "PM2.5 describes fine particles. Read the quantities beside the bars when comparing with Vancouver. A bigger airport can also have a different reporting scope.",
+    "PM2.5 - Particulate Matter <= 2.5 Micrometers",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "molson",
+    "32284",
+    "Molson Coors in Chilliwack",
+    "A brewery can report more than one size of particle. PM2.5 overlaps the larger PM10 category, so adding the lines would count fine particles twice.",
+    "PM2.5 - Particulate Matter <= 2.5 Micrometers",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "labatt",
+    "3107",
+    "Labatt in LaSalle",
+    "Compare fine particle reports for this Quebec brewery with the Fraser Valley brewery. The file does not give production volumes for a per-bottle comparison.",
+    "PM2.5 - Particulate Matter <= 2.5 Micrometers",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "toyota",
+    "3790",
+    "Toyota in Cambridge",
+    "What does an auto plant report to air? Start with carbon monoxide. It is a different gas from carbon dioxide, which appears in greenhouse gas reporting.",
+    "Carbon monoxide",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "dofasco",
+    "3713",
+    "Dofasco in Hamilton",
+    "Follow benzene released to air. The full report can list the same substance under another route. Keep air and water separate when comparing years.",
+    "Benzene",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "irving",
+    "4101",
+    "Irving Oil Refinery",
+    "Compare this Saint John refinery with Tufts Cove using the same substance, release route and unit. The quantities cannot establish neighbourhood air quality.",
+    "Sulphur dioxide",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "annacis",
+    "1338",
+    "Annacis Island wastewater plant",
+    "A treatment plant can report ammonia to both air and water. This line follows water only. To calculate a concentration you would also need the volume of water.",
+    "Ammonia (total)",
+    "Releases to Water Bodies",
+    "tonnes"
+  ],
+  [
+    "boundary-dam",
+    "2081",
+    "Boundary Dam",
+    "How has reported sulphur dioxide changed at this Saskatchewan generating station? Open the full history to look further back.",
+    "Sulphur dioxide",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "carberry",
+    "7183",
+    "McCain Foods in Carberry",
+    "Compare these Manitoba air reports with the other release categories in the plant history. An all-media entry cannot be assigned to air alone.",
+    "Sulphur dioxide",
+    "Releases to Air",
+    "tonnes"
+  ],
+  [
+    "st-johns",
+    "6040",
+    "Labatt in St. John’s",
+    "The Newfoundland brewery provides a third example of fine particle reporting. Read across the three breweries using the same calendar year and tonnes.",
+    "PM2.5 - Particulate Matter <= 2.5 Micrometers",
+    "Releases to Air",
+    "tonnes"
+  ]
+]

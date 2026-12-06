@@ -23,6 +23,24 @@ class PublicationTests(unittest.TestCase):
             self.assertIn(base+path,(ROOT/'dist/index.html').read_text())
         self.assertFalse('{{' in (ROOT/'dist/index.html').read_text())
 
+    def test_familiar_chart_does_not_fill_gaps_or_mix_units(self):
+        from familiar import history, chart
+        rows = [['2024','X','Air','0','kg'],['2025','X','Air','32','tonnes'],
+                ['2025','X','Water','81','kg'],['2022','X','Air','4.5','kg']]
+        values = history(rows,2025,'X','Air','kg')
+        self.assertEqual([n for _,n in values],[None,4.5,None,0,None])
+        self.assertEqual(chart(values).count('No value'),3)
+        self.assertIn('<b>0</b>',chart(values))
+        with self.assertRaises(ValueError):
+            history(rows+rows,2025,'X','Air','kg')
+
+    def test_familiar_gallery_has_evidence_and_joins_sitemap(self):
+        page=(ROOT/'dist/familiar/index.html').read_text()
+        self.assertIn('class="open-history"',page)
+        self.assertIn('NPRI source files',page)
+        self.assertIn('/familiar/',(ROOT/'dist/sitemap.xml').read_text())
+        self.assertIn('./familiar/',(ROOT/'dist/index.html').read_text())
+
     def test_shards_cover_the_capture_and_are_nonempty(self):
         data=ROOT/'web/data'; index=json.loads((data/'index.json').read_text())
         self.assertEqual(index['count'],sum(g['count'] for g in index['groups']))

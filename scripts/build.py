@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 from search_metadata import add_search_metadata
 from facility_reports import render_pages
 from maps import write_maps
+from familiar import gallery
 
 ROOT=Path(__file__).resolve().parents[1]
 def esc(value):return escape(str(value),quote=True)
@@ -68,7 +69,7 @@ def build(root=ROOT):
             periods=read(web/'data/facility-reports/index.json')['periods']
             ranges=', '.join(f'{k} {v[0]}–{v[1]}' for k,v in periods.items() if k!='ghgrp')
             edition=f'NPRI {ranges}. GHGRP {periods["ghgrp"][0]}–{periods["ghgrp"][1]}'
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(edition)+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=familiar','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(edition)+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route in ('', 'map/'):
             shell = shell.replace('{{MAP}}', (web/'map-panel.html').read_text())
@@ -107,8 +108,11 @@ def build(root=ROOT):
     (dist/reports_path/'release-links.json').write_text(json.dumps(release_groups,separators=(',',':')))
     more_results=render_pages(web/'data',render,base,esc,link)
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
+    title, intro, cards, quick = gallery(web,allrows,c['sources'][0][1])
+    render('familiar/',title,intro,cards)
+    directory=directory.replace('</h1>','</h1><p>'+link(base+'familiar/',title)+'</p>',1)
     render('results/',c['directoryTitle'],c['description'],directory+more_results)
-    body=(web/'search.html').read_text()
+    body=(web/'search.html').read_text().replace('<!-- familiar -->',quick)
     for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links()+more_results,'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')

@@ -3,11 +3,15 @@
 Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time. [Open Pollutant Ledger](https://coolcode.ca/pollutantledger/) · [Saved results](https://coolcode.ca/pollutantledger/results/)
 
 <!-- coolcode:guide -->
-Try sulphur dioxide in air or ammonia in water on the annual map. Select a numbered group to zoom or browse its facilities. Choose one release category to rank comparable amounts. Open a facility’s history for its source quantities. The map uses the latest available location even for older reports. A missing report cannot establish zero releases.
+Open Familiar facilities for five-year histories at Toronto Pearson, Coca-Cola in Richmond or Tufts Cove. Follow any chart to the exact reporting ID and map the same release elsewhere. Try sulphur dioxide in air or ammonia in water on the annual map. Select a numbered group to zoom or browse its facilities. Choose one release category to rank comparable amounts. Open a facility’s history for its source quantities. The map uses the latest available location even for older reports. A missing report cannot establish zero releases.
 <!-- /coolcode:guide -->
 
 Open the [annual map](https://coolcode.ca/pollutantledger/map/). Try sulphur dioxide in air or ammonia in water, zoom into a group and open one facility’s history. Numbered circles count nearby reporting IDs. Choose one release category to rank quantities in the same unit. The main search maps matching facilities across all years. Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location.
 Choose the facility-reports search for disposal, recycling and treatment routes or a separately reported greenhouse gas history. Open a facility and select a substance, management route or greenhouse gas indicator.
+
+## [Familiar facilities](https://coolcode.ca/pollutantledger/familiar/)
+
+Edit web/familiar.json to add an anchor, NPRI ID, label, reader prompt and the exact substance, release category and unit. Keep the ID as text. The build selects that line from the same detail record used by search. It shows the last five calendar years in the edition, keeps missing values blank and omits examples with no values in that window. The first three available examples appear on the homepage. Follow the ordinary build, tests and publication steps below. Check the name and prompt again if a site changes operators.
 
 ## Data and interpretation
 

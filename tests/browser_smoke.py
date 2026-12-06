@@ -94,5 +94,18 @@ try:
             page.goto(root+'/map/?year=1800')
             expect(page.locator('#summary')).to_contain_text('unavailable')
         assert not errors,errors
+        page.set_viewport_size(dict(width=320,height=820))
+        page.goto(root)
+        page.locator('.familiar-start a').first.click()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        links = page.locator('.open-history').evaluate_all('(a)=>a.map(n=>n.href)')
+        assert links
+        page.locator('.familiar-grid a[href*="map/?"]').first.click()
+        expect(page.locator('#headline')).to_contain_text('tonnes')
+        for url in links:
+            page.goto(url)
+            expect(page.locator('#rows > li')).to_have_count(1)
+            expect(page.locator('#rows details table tbody tr').first).to_be_visible()
+        assert not errors,errors
         browser.close()
 finally:server.shutdown()
